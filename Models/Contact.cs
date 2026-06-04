@@ -9,25 +9,25 @@ namespace Contacts.Models
         
         [Required]
         [StringLength(100)]
-        public string Name { get; set; }
+        public required string Name { get; set; }
         
         [Required]
         [EmailAddress]
         [StringLength(100)]
-        public string Email { get; set; }
+        public required string Email { get; set; }
         
         [Phone]
         [StringLength(20)]
-        public string Phone { get; set; }
+        public string? Phone { get; set; }
         
         [StringLength(100)]
-        public string Company { get; set; }
+        public string? Company { get; set; }
         
         [StringLength(500)]
-        public string Notes { get; set; }
+        public string? Notes { get; set; }
         
-        public DateTime CreatedAt { get; set; } = DateTime.Now;
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         
-        public string OwnerId { get; set; }
+        public required string OwnerId { get; set; }
     }
 }
